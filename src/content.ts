@@ -18,6 +18,10 @@ export interface Project {
   href?: string;
   /** Live site, if the project has one. */
   live?: string;
+  /** Text of the live link in the viewer, when "Visit site ↗" doesn't fit (e.g. a YouTube channel). */
+  liveLabel?: string;
+  /** What it's built with, shown as small tags in the viewer. */
+  stack?: string[];
 }
 
 export const site = {

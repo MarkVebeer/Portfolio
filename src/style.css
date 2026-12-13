@@ -131,6 +131,13 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 .lb-info { flex: 0 0 clamp(240px, 28vw, 340px); display: flex; flex-direction: column; gap: 14px; padding: 40px 28px 28px; overflow: auto; }
 .lb-info h3 { margin: 0; font-weight: 900; font-stretch: 115%; font-size: clamp(26px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.01em; }
 .lb-desc { margin: 0; color: var(--ink-dim); font-size: 17px; line-height: 1.5; }
+/* what it's built with: small mono tags under the description */
+.lb-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.lb-stack[hidden] { display: none; }
+.lb-stack li {
+  font-family: var(--f-mono); font-size: 11px; line-height: 1; letter-spacing: .06em; text-transform: uppercase;
+  padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: rgba(242, 230, 211, .04); color: var(--fg);
+}
 .lb-links { display: grid; gap: 8px; margin-top: 6px; }
 .lb-link { color: var(--accent); font-weight: 700; }
 .lb-link:hover { text-decoration: underline; }

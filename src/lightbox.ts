@@ -1,5 +1,5 @@
 // Project viewer: clicking (or Enter/Space on) a card that has an image or a description opens it large
-// (the photo, or the card's own artwork), with the title, description and links in a panel beside it.
+// (the photo, or the card's own artwork), with the title, description, what it's built with and links in a panel beside it.
 // Esc, the × or the backdrop close it.
 import { animate } from "motion";
 import { projects } from "./content";
@@ -22,6 +22,7 @@ export function mountLightbox(reduce: boolean): void {
       <div class="lb-info">
         <h3 id="lb-title"></h3>
         <p class="lb-desc"></p>
+        <ul class="lb-stack" aria-label="Built with"></ul>
         <div class="lb-links">
           <a class="lb-link lb-live" target="_blank" rel="noopener">Visit site ↗</a>
           <a class="lb-link lb-src" target="_blank" rel="noopener">Source on GitHub ↗</a>
@@ -35,6 +36,7 @@ export function mountLightbox(reduce: boolean): void {
   const media = box.querySelector<HTMLElement>(".lb-media")!;
   const title = box.querySelector<HTMLElement>("#lb-title")!;
   const desc = box.querySelector<HTMLElement>(".lb-desc")!;
+  const stack = box.querySelector<HTMLElement>(".lb-stack")!;
   const live = box.querySelector<HTMLAnchorElement>(".lb-live")!;
   const src = box.querySelector<HTMLAnchorElement>(".lb-src")!;
   const closeBtn = box.querySelector<HTMLButtonElement>(".lb-close")!;
@@ -46,8 +48,11 @@ export function mountLightbox(reduce: boolean): void {
     media.classList.toggle("is-art", !p.image);
     title.textContent = p.title;
     desc.textContent = p.description ?? "";
+    stack.innerHTML = (p.stack ?? []).map((t) => `<li>${esc(t)}</li>`).join("");
+    stack.hidden = !p.stack?.length;
     live.hidden = !p.live;
     if (p.live) live.href = p.live;
+    live.textContent = p.liveLabel ?? "Visit site ↗";
     src.hidden = !p.href;
     if (p.href) src.href = p.href;
     returnFocus = from;
