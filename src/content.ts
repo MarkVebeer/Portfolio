@@ -42,21 +42,54 @@ export const links = [
 ];
 
 export const projects: Project[] = [
-  // Mark's own public repos on github.com/MarkVebeer (forks left out), most recently worked on first
+  // Mark's own projects (forks left out), most recently worked on first. Exchange Rates and Escape Room live in
+  // private repos, so they show no source link; Beaver News links to its YouTube channel instead of a site.
   {
     title: "F1-Calendar", inks: ["accent", "bg", "accent-deep"], theme: "f1",
-    description: "A calendar application for Formula 1 enthusiasts to track sessions with built-in Discord integration for notifications.",
+    description: "A self-hosted Formula 1 hub: the calendar with live countdowns, the results and standings of every session since 2023, live timing, lap-by-lap telemetry comparisons with a race strategy simulator, and Discord reminders with weather forecasts.",
+    stack: ["Bun", "Express", "React", "SQLite", "Discord"],
     href: "https://github.com/MarkVebeer/F1-Calendar", live: "https://f1.markveber.hu",
   },
   { title: "parking job", inks: ["fg", "fg", "fg"], image: parkingPhoto, description: "professional parking job" },
   {
+    title: "Beaver News", inks: ["bg", "fg", "accent"], theme: "beaver",
+    description: "Short tech news videos hosted by a cartoon beaver. A Python engine turns a script into a finished vertical video: a neural text-to-speech voice, word-synced captions, animated flat graphics and sound effects, mixed and encoded, then uploaded to YouTube Shorts.",
+    stack: ["Python", "Pillow", "Kokoro TTS", "FFmpeg", "YouTube API"],
+    live: "https://www.youtube.com/@beavernews67", liveLabel: "Watch on YouTube ↗",
+  },
+  {
+    title: "Exchange Rates", inks: ["fg", "bg", "accent"], theme: "rates",
+    description: "Every ECB reference exchange rate of the past seven days on one page, in an Apple-style interface: a main chart with hover readouts, a sparkline card for each currency, search, gainers and losers, light and dark mode, and a choice of base currency. In Hungarian.",
+    stack: ["Bun", "Vercel", "Vanilla JS", "SVG charts"],
+    live: "https://arfolyamfos.vercel.app",
+  },
+  {
+    title: "VibeShare", inks: ["bg", "fg", "accent"], theme: "vibeshare",
+    description: "Screen sharing for classroom boards and TVs: every display keeps one saved link open, and the teacher's screen appears on all of them with a click. Peer-to-peer WebRTC with one shared WebCodecs encode for every display, takeover between sharers, displays that heal themselves and tested automatic deploys.",
+    stack: ["Bun", "WebRTC", "WebCodecs", "WebSocket"],
+    href: "https://github.com/MarkVebeer/VibeShare",
+  },
+  {
+    title: "ShifuBot", inks: ["bg", "fg", "accent"], theme: "shifu",
+    description: "An open-source Discord bot with a web dashboard: welcome and goodbye messages with a live Discord-style preview, captcha verification, chat and voice leveling with leaderboards, counters and a searchable audit log, in English and Hungarian.",
+    stack: ["Bun", "TypeScript", "discord.js", "Hono", "SQLite", "React"],
+    href: "https://github.com/MarkVebeer/shifu-bot",
+  },
+  {
+    title: "Escape Room", inks: ["bg", "fg", "accent"], theme: "escape",
+    description: "A horror escape room game run from a laptop and a projector, entirely in the browser: six-channel 5.1 surround sound synthesized live, a distorted neural narrator voice reading out every puzzle, a 45-minute countdown, random jumpscares and a game master panel on a phone.",
+    stack: ["JavaScript", "Web Audio", "Neural TTS"],
+  },
+  {
     title: "Darts-Counter", inks: ["accent", "fg", "accent-deep"], theme: "darts",
     description: "A sleek, static but fully responsive darts score tracker for 301/501 matches, with the current state saved in your own browser.",
+    stack: ["HTML", "CSS", "JavaScript"],
     href: "https://github.com/MarkVebeer/Darts-Counter", live: "https://darts.markveber.hu",
   },
   {
     title: "Noise-Generator", inks: ["fg", "accent-deep", "accent"], theme: "noise",
     description: "A simple sound generator that runs in the system tray, playing a continuous tone at a configurable frequency and volume.",
+    stack: ["Python", "sounddevice", "pystray"],
     href: "https://github.com/MarkVebeer/Noise-Generator",
   },
 ];
