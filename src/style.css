@@ -128,7 +128,8 @@ main { position: relative; z-index: 2; overflow-x: clip; }
 }
 .lb-media { margin: 0; flex: 1 1 auto; min-width: 0; display: grid; place-items: center; background: #1a130e; }
 .lb-media img { display: block; max-width: 100%; max-height: calc(100svh - 2 * clamp(12px, 3vw, 40px)); object-fit: contain; }
-.lb-info { flex: 0 0 clamp(240px, 28vw, 340px); display: flex; flex-direction: column; gap: 14px; padding: 40px 28px 28px; overflow: auto; }
+/* the top padding keeps long titles clear of the × in the panel's corner (on phones the picture sits under it instead) */
+.lb-info { flex: 0 0 clamp(240px, 28vw, 340px); display: flex; flex-direction: column; gap: 14px; padding: 60px 28px 28px; overflow: auto; }
 .lb-info h3 { margin: 0; font-weight: 900; font-stretch: 115%; font-size: clamp(26px, 2.6vw, 36px); line-height: 1; letter-spacing: -0.01em; }
 .lb-desc { margin: 0; color: var(--ink-dim); font-size: 17px; line-height: 1.5; }
 /* what it's built with: small mono tags under the description */
