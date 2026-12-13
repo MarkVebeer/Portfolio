@@ -260,13 +260,16 @@ function makeFarBank(waterY: number) {
   for (let i = 0; i < 9; i++) {
     const m = new THREE.Group();
     const h = rand(26, 46), r = h * rand(0.7, 1.0);
-    const peak = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7, 3), rock);
-    peak.position.y = h / 2;
-    m.add(peak);
-    // snow cap: the top third, a hair wider so it sits over the rock
-    const capH = h * rand(0.3, 0.4);
-    const cap = new THREE.Mesh(new THREE.ConeGeometry((r * capH) / h + 0.15, capH, 7, 1, true), snow); // open bottom: no flat underside
-    cap.position.y = h - capH / 2 + 0.05;
+    // The rock stops where the snow starts instead of running up inside the cap: at this distance the depth
+    // buffer can't tell two near-touching surfaces apart, and the rock would flicker through the snow.
+    // Both pieces share the same 7-sided ring at the snow line, so the mountain stays seamless.
+    const capH = h * rand(0.3, 0.4), capR = (r * capH) / h, rockH = h - capH;
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(capR, r, rockH, 7, 2, true), rock); // open ends: never seen
+    base.position.y = rockH / 2;
+    m.add(base);
+    // snow cap: the top third
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(capR, capH, 7, 1, true), snow); // open bottom: no flat underside
+    cap.position.y = rockH + capH / 2;
     m.add(cap);
     m.rotation.y = rand(0, 3);
     m.position.set(0, waterY - 4, rand(-175, -150));
